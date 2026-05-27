@@ -67,13 +67,6 @@ export default function FooterCta() {
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 items-center gap-4">
           {/* Logo + redes sociales — izquierda */}
           <div className="flex items-center justify-center md:justify-start gap-6">
-            <Image
-              src="/logo-geodrone.png"
-              alt="Geodrone Chile"
-              width={110}
-              height={40}
-              className="h-9 w-auto object-contain opacity-70"
-            />
             <div className="flex items-center gap-5">
               {[
                 { label: "Instagram", href: "#" },
