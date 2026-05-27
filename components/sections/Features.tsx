@@ -83,7 +83,7 @@ export default function Features() {
   }, []);
 
   const handleCardClick = (index: number) => {
-    if (index === activeIndex) return;
+    if (index === activeIndex || window.innerWidth < 1024) return;
     gsap.to(imageRef.current, {
       opacity: 0, scale: 0.97, duration: 0.2,
       onComplete: () => {
@@ -115,10 +115,10 @@ export default function Features() {
                   key={f.num}
                   ref={(el) => { if (el) cardsRef.current[i] = el; }}
                   onClick={() => handleCardClick(i)}
-                  className={`rounded-[12px] p-6 cursor-pointer transition-all duration-300 ${
+                  className={`rounded-[12px] p-6 transition-all duration-300 lg:cursor-pointer ${
                     isActive
                       ? "bg-[#1A2B4A] text-white"
-                      : "bg-[#F0F4FA] text-[#1A2B4A] hover:bg-[#E2E9F5]"
+                      : "bg-[#F0F4FA] text-[#1A2B4A] lg:hover:bg-[#E2E9F5]"
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-4">
@@ -152,10 +152,10 @@ export default function Features() {
             })}
           </div>
 
-          {/* Imagen */}
+          {/* Imagen — oculta en móvil */}
           <div
             ref={imageRef}
-            className="rounded-[12px] overflow-hidden aspect-[4/3] lg:aspect-auto lg:h-[420px] relative"
+            className="hidden lg:block rounded-[12px] overflow-hidden lg:aspect-auto lg:h-[420px] relative"
           >
             <Image
               key={activeIndex}

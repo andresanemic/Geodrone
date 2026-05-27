@@ -95,7 +95,7 @@ export default function Hero() {
         {/* Stats flotantes */}
         <div
           ref={badgesRef}
-          className="flex flex-wrap gap-6 pt-8 border-t border-white/20"
+          className="grid grid-cols-2 gap-6 pt-8 border-t border-white/20 sm:flex sm:flex-wrap"
         >
           {[
             { valor: "±2 cm", label: "Precisión georreferenciada" },
